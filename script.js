@@ -49,7 +49,7 @@ document.getElementById('ano').textContent = new Date().getFullYear();
       if(dist<80&&dist>0){const f=(80-dist)/80*3.2;p.vx+=dx/dist*f;p.vy+=dy/dist*f;}
       p.vx+=(p.hx-p.x)*0.045; p.vy+=(p.hy-p.y)*0.045; p.vx*=0.82; p.vy*=0.82;
       p.x+=p.vx; p.y+=p.vy;
-      ctx.fillStyle=(p.hx%3<1)?'#54707f':'#33454f';
+      const escuro=document.body.classList.contains('escuro');ctx.fillStyle=escuro?'#CDEBFA':'#173a5e';
       ctx.beginPath(); ctx.arc(p.x,p.y,1.9,0,7); ctx.fill();
     }
     if(!reduz) requestAnimationFrame(desenhar);
@@ -66,10 +66,12 @@ const textos={
  en:{navSobre:'About',navProjetos:'Projects',navTech:'Technologies',navFormacao:'Education',navContato:'Contact',ola:'Hi, I am',cargo:'Java Developer • Brasília/DF, Brazil',heroTexto:'Systems Analysis and Development student and Java developer trained at SENAI. I build real systems with Spring Boot and React — from medical billing to dental scheduling.',verProjetos:'View projects',baixarCv:'Download résumé (PDF)',sobreTitulo:'About me',projetosTitulo:'Projects',techTitulo:'Technologies',formacaoTitulo:'Education',contatoTitulo:'Contact',contatoTexto:'Want to talk about an opportunity or a project? Reach out:',chatTitulo:'Portfolio assistant'}
 };
 let idioma='pt';
+const extrasEN={sobre1:'I am from Brasília/DF and I work as a <strong>Junior Billing Analyst at Laboratório Life</strong> since June 2026. My main project, GlosaZero, was born from that medical billing experience.',sobre2:'I am studying <strong>Systems Analysis and Development at Cruzeiro do Sul Virtual</strong> (expected graduation in 2028) and I completed the <strong>SENAI Java Developer</strong> course. My goal is to land a junior developer role in 2027, showing projects that actually work.',odontoDesc:'Dental scheduling system with access profiles (admin, receptionist and dentist), patient registration and billing. Published online.',glosaDesc:'Medical billing dashboard: CSV guide import, animated dashboard, insurance filter, appeal deadline alerts and Excel/PDF reports.',pokeDesc:'App that consumes PokéAPI through the Java backend: paginated list, type filter, favorites and a detail screen with each Pokémon stats.',siteVivo:'Live site ↗',codigo:'Code ↗',form1t:'Systems Analysis and Development',form1:'Cruzeiro do Sul Virtual — in progress, expected graduation in 2028',form2t:'Java Developer — 200 hours',form2:'SESI SENAI — completed in December 2026',form3t:'Introduction to Artificial Intelligence — 40 hours',form3:'SENAI-DF — completed in December 2026'};
+const originais={};document.querySelectorAll('[data-i18n]').forEach(el=>originais[el.dataset.i18n]=el.innerHTML);
 document.getElementById('langBtn').addEventListener('click',function(){
   idioma=idioma==='pt'?'en':'pt'; this.textContent=idioma==='pt'?'EN':'PT';
   document.documentElement.lang=idioma==='pt'?'pt-BR':'en';
-  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n; if(textos[idioma][k]) el.textContent=textos[idioma][k];});
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n; if(extrasEN[k]) el.innerHTML=idioma==='en'?extrasEN[k]:originais[k]; else if(textos[idioma][k]) el.textContent=textos[idioma][k];});
 });
 
 // ===== Assistente local do portfólio (sem API externa) =====
@@ -132,11 +134,26 @@ document.getElementById('langBtn').addEventListener('click',function(){
       requestAnimationFrame(passo);
     }, atraso||0);
   }
-  document.querySelectorAll('.nav-links a').forEach((a,i)=>decodificar(a,i*140,900));
-  decodificar(document.querySelector('.hero-ola'),150,900);
-  decodificar(document.querySelector('.nome-decode'),400,1500);
-  decodificar(document.querySelector('.hero-cargo'),1100,1200);
-  decodificar(document.querySelector('.hero-texto'),1500,2200);
-  const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){decodificar(e.target,0,1100);obs.unobserve(e.target);}});},{threshold:0.35});
-  document.querySelectorAll('.secao h2, .card h3, .formacao-item h3').forEach(el=>obs.observe(el));
+  decodificar(document.querySelector('.logo'),0,1800);
+  document.querySelectorAll('.nav-links a').forEach(a=>decodificar(a,0,1800));
+  decodificar(document.getElementById('langBtn'),0,1800);
+  decodificar(document.querySelector('.hero-ola'),0,1800);
+  decodificar(document.querySelector('.hero-cargo'),0,1800);
+  decodificar(document.querySelector('.hero-texto'),0,1800);
 })();
+
+// Brilho nos cards seguindo o mouse (normal/roughness simulado) + decode nos títulos ao rolar
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');}));
+
+// Preloader rápido + dark mode + carrossel arrastável
+addEventListener('load',()=>setTimeout(()=>document.getElementById('preloader')?.classList.add('pronto'),350));
+setTimeout(()=>document.getElementById('preloader')?.classList.add('pronto'),1400);
+document.getElementById('darkBtn')?.addEventListener('click',function(){const e=document.body.classList.toggle('escuro');localStorage.setItem('portfolio-tema',e?'escuro':'claro');});
+if(localStorage.getItem('portfolio-tema')==='escuro'){document.body.classList.add('escuro');const b=document.getElementById('darkBtn');}
+(function(){const g=document.querySelector('.projetos-grid');if(!g)return;let down=false,x=0,sl=0;g.addEventListener('pointerdown',e=>{if(e.target.closest('a'))return;down=true;x=e.clientX;sl=g.scrollLeft;g.setPointerCapture(e.pointerId);});g.addEventListener('pointermove',e=>{if(down)g.scrollLeft=sl-(e.clientX-x);});['pointerup','pointercancel'].forEach(ev=>g.addEventListener(ev,()=>down=false));})();
+
+// Parallax: ondas e hero em velocidades diferentes ao rolar
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const o=document.querySelector('.ondas'),h=document.querySelector('.hero-conteudo');let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const y=scrollY;if(y<innerHeight){if(o)o.style.transform='translateY('+(y*0.35)+'px)';if(h){h.style.transform='translateY('+(y*0.18)+'px)';h.style.opacity=Math.max(0,1-y/650);}}tick=false;});},{passive:true});})();
+
+// Stagger: cada elemento revelado entra em cascata
+document.querySelectorAll('.revelar').forEach((el,i)=>el.style.setProperty('--i',i%6));
