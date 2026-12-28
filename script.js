@@ -103,3 +103,40 @@ document.getElementById('langBtn').addEventListener('click',function(){
     if(i.value.trim()){responder(i.value.trim()); i.value='';}
   });
 })();
+
+
+// ===== Efeito hacker/decodificando estilo Hume =====
+(function(){
+  const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#%&@$!?<>/\\|_';
+  function decodificar(el, atraso, duracao){
+    if(!el||reduz) return;
+    const texto=el.textContent;
+    el.setAttribute('aria-label', texto);
+    setTimeout(()=>{
+      const inicio=performance.now();
+      function passo(agora){
+        const prog=Math.min((agora-inicio)/(duracao||1600),1);
+        const revelados=Math.floor(prog*texto.length);
+        let html='';
+        for(let i=0;i<texto.length;i++){
+          const c=texto[i];
+          if(c===' '){html+=' ';continue;}
+          if(i<revelados) html+=c;
+          else if(Math.random()<0.28) html+='<span class="bloco-hacker"></span>';
+          else html+='<span class="letra-hacker">'+chars[Math.floor(Math.random()*chars.length)]+'</span>';
+        }
+        el.innerHTML=html;
+        if(prog<1) requestAnimationFrame(passo); else el.textContent=texto;
+      }
+      requestAnimationFrame(passo);
+    }, atraso||0);
+  }
+  document.querySelectorAll('.nav-links a').forEach((a,i)=>decodificar(a,i*140,900));
+  decodificar(document.querySelector('.hero-ola'),150,900);
+  decodificar(document.querySelector('.nome-decode'),400,1500);
+  decodificar(document.querySelector('.hero-cargo'),1100,1200);
+  decodificar(document.querySelector('.hero-texto'),1500,2200);
+  const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){decodificar(e.target,0,1100);obs.unobserve(e.target);}});},{threshold:0.35});
+  document.querySelectorAll('.secao h2, .card h3, .formacao-item h3').forEach(el=>obs.observe(el));
+})();
