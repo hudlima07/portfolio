@@ -12,11 +12,12 @@
   <a class="logo" href="#inicio">Hudson<span>Lima</span></a>
   <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false">☰</button>
   <nav class="nav-links">
-    <a href="#sobre">Sobre</a>
-    <a href="#projetos">Projetos</a>
-    <a href="#tecnologias">Tecnologias</a>
-    <a href="#formacao">Formação</a>
-    <a href="#contato" class="nav-cta">Contato</a>
+    <a href="#sobre" data-i18n="navSobre">Sobre</a>
+    <a href="#projetos" data-i18n="navProjetos">Projetos</a>
+    <a href="#tecnologias" data-i18n="navTech">Tecnologias</a>
+    <a href="#formacao" data-i18n="navFormacao">Formação</a>
+    <a href="#contato" class="nav-cta" data-i18n="navContato">Contato</a>
+    <button id="langBtn" class="lang-btn" aria-label="Switch language">EN</button>
   </nav>
 </header>
 
@@ -28,12 +29,14 @@
       <path class="onda onda3" d="M0,240 C240,320 480,160 720,240 C960,320 1200,160 1440,240 L1440,320 L0,320 Z"></path>
     </svg>
     <div class="hero-conteudo revelar">
-      <p class="hero-ola">Olá, eu sou</p>
-      <h1>Hudson Lima</h1>
-      <p class="hero-cargo">Desenvolvedor Java <span>•</span> Brasília/DF</p>
-      <p class="hero-texto">Estudante de Análise e Desenvolvimento de Sistemas e desenvolvedor Java pelo SENAI. Construo sistemas reais com Spring Boot e React — do faturamento médico ao agendamento odontológico.</p>
+      <p class="hero-ola" data-i18n="ola">Olá, eu sou</p>
+      <h1 class="sr-only">Hudson Lima</h1>
+      <canvas id="nomeCanvas" aria-label="Hudson Lima" role="img" title="Passe o mouse / clique"></canvas>
+      <p class="hero-cargo" data-i18n="cargo">Desenvolvedor Java • Brasília/DF</p>
+      <p class="hero-texto" data-i18n="heroTexto">Estudante de Análise e Desenvolvimento de Sistemas e desenvolvedor Java pelo SENAI. Construo sistemas reais com Spring Boot e React — do faturamento médico ao agendamento odontológico.</p>
       <div class="hero-botoes">
-        <a class="btn btn-primario" href="#projetos">Ver projetos</a>
+        <a class="btn btn-primario" href="#projetos" data-i18n="verProjetos">Ver projetos</a>
+        <a class="btn btn-secundario" href="curriculo.html" data-i18n="baixarCv">Baixar currículo (PDF)</a>
         <a class="btn btn-secundario" href="https://github.com/hudlima07" target="_blank" rel="noopener">GitHub</a>
         <a class="btn btn-secundario" href="https://www.linkedin.com/in/hudson-lima-12a7651bb/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
@@ -41,7 +44,7 @@
   </section>
 
   <section class="secao" id="sobre">
-    <h2 class="revelar">Sobre mim</h2>
+    <h2 class="revelar" data-i18n="sobreTitulo">Sobre mim</h2>
     <div class="sobre-grid revelar">
       <p>Sou de Brasília/DF e trabalho como <strong>Faturista Júnior no Laboratório Life</strong> desde junho de 2026. É dessa vivência no faturamento médico que nasceu meu projeto principal, o GlosaZero.</p>
       <p>Estou cursando <strong>Análise e Desenvolvimento de Sistemas na Cruzeiro do Sul Virtual</strong> (conclusão prevista para 2028) e concluí o curso de <strong>Desenvolvedor Java do SENAI</strong>. Minha meta é conquistar uma vaga de desenvolvedor júnior em 2027, mostrando projetos que funcionam de verdade.</p>
@@ -49,7 +52,7 @@
   </section>
 
   <section class="secao secao-alt" id="projetos">
-    <h2 class="revelar">Projetos</h2>
+    <h2 class="revelar" data-i18n="projetosTitulo">Projetos</h2>
     <div class="projetos-grid">
       <article class="card revelar">
         <h3>OdontoAgenda</h3>
@@ -80,7 +83,7 @@
   </section>
 
   <section class="secao" id="tecnologias">
-    <h2 class="revelar">Tecnologias</h2>
+    <h2 class="revelar" data-i18n="techTitulo">Tecnologias</h2>
     <ul class="tech-lista revelar">
       <li>Java</li><li>Spring Boot</li><li>APIs REST</li><li>React</li>
       <li>JavaScript</li><li>TypeScript</li><li>MySQL</li><li>SQL</li>
@@ -89,7 +92,7 @@
   </section>
 
   <section class="secao secao-alt" id="formacao">
-    <h2 class="revelar">Formação</h2>
+    <h2 class="revelar" data-i18n="formacaoTitulo">Formação</h2>
     <div class="formacao-lista">
       <article class="formacao-item revelar">
         <h3>Análise e Desenvolvimento de Sistemas</h3>
@@ -107,8 +110,8 @@
   </section>
 
   <section class="secao contato" id="contato">
-    <h2 class="revelar">Contato</h2>
-    <p class="revelar">Quer conversar sobre uma oportunidade ou um projeto? Me chama:</p>
+    <h2 class="revelar" data-i18n="contatoTitulo">Contato</h2>
+    <p class="revelar" data-i18n="contatoTexto">Quer conversar sobre uma oportunidade ou um projeto? Me chama:</p>
     <div class="hero-botoes revelar">
       <a class="btn btn-primario" href="mailto:limahudson07@gmail.com">limahudson07@gmail.com</a>
       <a class="btn btn-secundario" href="https://www.linkedin.com/in/hudson-lima-12a7651bb/" target="_blank" rel="noopener">LinkedIn</a>
@@ -120,6 +123,18 @@
 <footer>
   <p>© <span id="ano"></span> Hudson Lima — Brasília/DF</p>
 </footer>
+
+<div id="assistente">
+  <button id="chatBtn" aria-label="Abrir assistente do portfólio">💬</button>
+  <div id="chatBox" hidden>
+    <div class="chat-topo"><strong data-i18n="chatTitulo">Assistente do portfólio</strong><button id="chatFechar" aria-label="Fechar">×</button></div>
+    <div id="chatMsgs"></div>
+    <div class="chat-atalhos">
+      <button data-pergunta="projetos">Projetos</button><button data-pergunta="formacao">Formação</button><button data-pergunta="tecnologias">Tecnologias</button><button data-pergunta="contato">Contato</button>
+    </div>
+    <form id="chatForm"><input id="chatInput" placeholder="Pergunte sobre o Hudson..." autocomplete="off"><button>➤</button></form>
+  </div>
+</div>
 <script src="script.js"></script>
 </body>
 </html>
