@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hudson Lima — Desenvolvedor Java</title>
+<meta name="description" content="Portfólio de Hudson Lima, desenvolvedor Java em Brasília/DF. Projetos com Spring Boot, React e banco de dados.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="navbar">
+  <a class="logo" href="#inicio">Hudson<span>Lima</span></a>
+  <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  <nav class="nav-links">
+    <a href="#sobre">Sobre</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#tecnologias">Tecnologias</a>
+    <a href="#formacao">Formação</a>
+    <a href="#contato" class="nav-cta">Contato</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <svg class="ondas" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+      <path class="onda onda1" d="M0,160 C240,260 480,60 720,160 C960,260 1200,60 1440,160 L1440,320 L0,320 Z"></path>
+      <path class="onda onda2" d="M0,200 C240,100 480,300 720,200 C960,100 1200,300 1440,200 L1440,320 L0,320 Z"></path>
+      <path class="onda onda3" d="M0,240 C240,320 480,160 720,240 C960,320 1200,160 1440,240 L1440,320 L0,320 Z"></path>
+    </svg>
+    <div class="hero-conteudo revelar">
+      <p class="hero-ola">Olá, eu sou</p>
+      <h1>Hudson Lima</h1>
+      <p class="hero-cargo">Desenvolvedor Java <span>•</span> Brasília/DF</p>
+      <p class="hero-texto">Estudante de Análise e Desenvolvimento de Sistemas e desenvolvedor Java pelo SENAI. Construo sistemas reais com Spring Boot e React — do faturamento médico ao agendamento odontológico.</p>
+      <div class="hero-botoes">
+        <a class="btn btn-primario" href="#projetos">Ver projetos</a>
+        <a class="btn btn-secundario" href="https://github.com/hudlima07" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-secundario" href="https://www.linkedin.com/in/hudson-lima-12a7651bb/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="sobre">
+    <h2 class="revelar">Sobre mim</h2>
+    <div class="sobre-grid revelar">
+      <p>Sou de Brasília/DF e trabalho como <strong>Faturista Júnior no Laboratório Life</strong> desde junho de 2026. É dessa vivência no faturamento médico que nasceu meu projeto principal, o GlosaZero.</p>
+      <p>Estou cursando <strong>Análise e Desenvolvimento de Sistemas na Cruzeiro do Sul Virtual</strong> (conclusão prevista para 2028) e concluí o curso de <strong>Desenvolvedor Java do SENAI</strong>. Minha meta é conquistar uma vaga de desenvolvedor júnior em 2027, mostrando projetos que funcionam de verdade.</p>
+    </div>
+  </section>
+
+  <section class="secao secao-alt" id="projetos">
+    <h2 class="revelar">Projetos</h2>
+    <div class="projetos-grid">
+      <article class="card revelar">
+        <h3>OdontoAgenda</h3>
+        <p>Sistema de agendamento odontológico com perfis de acesso (admin, recepcionista e dentista), cadastro de pacientes e faturamento. Publicado online.</p>
+        <p class="tags">Spring Boot • React • MySQL</p>
+        <div class="card-links">
+          <a href="https://odonto-agenda-chi.vercel.app" target="_blank" rel="noopener">Site ao vivo ↗</a>
+          <a href="https://github.com/hudlima07/odonto-agenda" target="_blank" rel="noopener">Código ↗</a>
+        </div>
+      </article>
+      <article class="card revelar">
+        <h3>GlosaZero</h3>
+        <p>Painel de faturamento médico: importação de guias em CSV, dashboard animado, filtro por convênio, alertas de prazo de recurso e relatórios em Excel e PDF.</p>
+        <p class="tags">Spring Boot • React • JWT</p>
+        <div class="card-links">
+          <a href="https://github.com/hudlima07/glosazero" target="_blank" rel="noopener">Código ↗</a>
+        </div>
+      </article>
+      <article class="card revelar">
+        <h3>Pokédex</h3>
+        <p>Aplicação que consome a PokéAPI pelo backend Java: lista paginada, filtro por tipo, favoritos e tela de detalhe com os stats de cada Pokémon.</p>
+        <p class="tags">Spring Boot • PokéAPI • React</p>
+        <div class="card-links">
+          <a href="https://github.com/hudlima07/pokedex" target="_blank" rel="noopener">Código ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="secao" id="tecnologias">
+    <h2 class="revelar">Tecnologias</h2>
+    <ul class="tech-lista revelar">
+      <li>Java</li><li>Spring Boot</li><li>APIs REST</li><li>React</li>
+      <li>JavaScript</li><li>TypeScript</li><li>MySQL</li><li>SQL</li>
+      <li>HTML</li><li>CSS</li><li>Git</li><li>GitHub</li><li>Excel</li>
+    </ul>
+  </section>
+
+  <section class="secao secao-alt" id="formacao">
+    <h2 class="revelar">Formação</h2>
+    <div class="formacao-lista">
+      <article class="formacao-item revelar">
+        <h3>Análise e Desenvolvimento de Sistemas</h3>
+        <p>Cruzeiro do Sul Virtual — cursando, conclusão prevista para 2028</p>
+      </article>
+      <article class="formacao-item revelar">
+        <h3>Desenvolvedor Java — 200 horas</h3>
+        <p>SESI SENAI — concluído em dezembro de 2026</p>
+      </article>
+      <article class="formacao-item revelar">
+        <h3>Introdução à Inteligência Artificial — 40 horas</h3>
+        <p>SENAI-DF — concluído em dezembro de 2026</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="secao contato" id="contato">
+    <h2 class="revelar">Contato</h2>
+    <p class="revelar">Quer conversar sobre uma oportunidade ou um projeto? Me chama:</p>
+    <div class="hero-botoes revelar">
+      <a class="btn btn-primario" href="mailto:limahudson07@gmail.com">limahudson07@gmail.com</a>
+      <a class="btn btn-secundario" href="https://www.linkedin.com/in/hudson-lima-12a7651bb/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-secundario" href="https://github.com/hudlima07" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© <span id="ano"></span> Hudson Lima — Brasília/DF</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
